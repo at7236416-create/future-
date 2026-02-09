@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Lidyaa 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#1b0f14,#4a1f2d);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  overflow:hidden;
+}
+
+.card{
+  width:90%;
+  max-width:420px;
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(14px);
+  border-radius:22px;
+  padding:30px;
+  text-align:center;
+  box-shadow:0 25px 50px rgba(0,0,0,.5);
+  z-index:2;
+}
+
+.page{display:none;}
+.page.active{display:block;}
+
+h1,h2{
+  font-family:'Playfair Display',serif;
+}
+p{
+  line-height:1.7;
+  opacity:.95;
+}
+
+button{
+  margin-top:25px;
+  padding:12px 26px;
+  border:none;
+  border-radius:30px;
+  background:#ffb3c6;
+  color:#2b0f1a;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+button.alt{
+  background:transparent;
+  border:1px solid #ffb3c6;
+  color:#ffb3c6;
+}
+button:hover{
+  transform:scale(1.05);
+}
+
+img{
+  width:100%;
+  border-radius:16px;
+  margin-top:20px;
+  box-shadow:0 0 25px rgba(255,179,198,.6);
+  transition:.4s;
+}
+img:hover{
+  transform:scale(1.03);
+}
+
+/* Romantic hearts */
+.heart{
+  position:fixed;
+  top:-10px;
+  font-size:18px;
+  animation:fall 6s linear infinite;
+  opacity:.7;
+  z-index:1;
+}
+@keyframes fall{
+  0%{transform:translateY(0) rotate(0deg);}
+  100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+audio{display:none;}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src= music.mp3 type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <h1>Hai, Lidyaa 🤍</h1>
+  <p>Ada hal yang pengen aku sampein, pelan-pelan.</p>
+  <button onclick="playMusic(); nextPage(0)">Mulai 🎵</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <h2>Kamu pernah takut…</h2>
+  <p>
+  Takut aku nggak serius.<br>
+  Takut cuma diperjuangkan sebentar.<br>
+  Takut berharap sendirian.
+  </p>
+  <button onclick="nextPage(1)">Iya, aku tau</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <h2>Dengerin aku ya</h2>
+  <p>
+  Aku di sini bukan buat sekadar numpang rasa.<br><br>
+  Aku mau tinggal.<br>
+  Mau berproses.<br>
+  Mau serius.
+  </p>
+  <button onclick="nextPage(2)">Lanjut</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <h2>Terima kasih 🤍</h2>
+  <p>
+  Sebelum kamu hadir,<br>
+  hidupku jalan aja — datar.<br><br>
+  Sekarang lebih berwarna.<br>
+  Karena kamu.
+  </p>
+
+  <img src= photo.jpg alt="Lidyaa">
+
+  <button onclick="nextPage(3)">Pesan rahasia</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <h2>Pesan ini cuma buat kamu</h2>
+  <p>
+  Aku bersyukur banget bisa ketemu kamu.<br><br>
+  Hadirnya kamu itu salah satu hal
+  yang paling aku syukuri.
+  </p>
+
+  <p>
+  Aku sayang kamu.<br>
+  Bukan cuma rasa,
+  tapi niat.
+  </p>
+
+  <p>
+  Kalau suatu hari nanti kita melangkah
+  ke jenjang yang lebih serius,
+  aku mau itu sama kamu.
+  Karena aku yakin.
+  </p>
+
+  <p>
+  Aku di sini.<br>
+  Dan aku pilih kamu.
+  </p>
+
+  <button class="alt">🤍</button>
+</div>
+
+</div>
+
+<script>
+function nextPage(i){
+  const pages=document.querySelectorAll('.page');
+  pages[i].classList.remove('active');
+  pages[i+1].classList.add('active');
+}
+
+function playMusic(){
+  document.getElementById("bgMusic").play();
+}
+
+// Floating hearts
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerText="🤍";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(Math.random()*3+4)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),7000);
+}
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
